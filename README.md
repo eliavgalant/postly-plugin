@@ -1,6 +1,6 @@
 # Postly plugin for Claude
 
-English first, Hebrew below. Version 0.1.10.
+English first, Hebrew below. Version 0.1.11.
 
 Postly for business owners: post to Facebook groups, follow leads and read the ads report from Claude, on your own Postly account.
 
@@ -24,11 +24,19 @@ Then sign in to Postly when Claude asks. The plugin only reaches your own Postly
 2. Optional, the skills: download the zips from the latest release (https://github.com/eliavgalant/postly-plugin/releases/latest) and upload each one in
    Customize > Skills > + > Upload a skill. `postly.zip` is the main one. A skill works only with the connector.
 
+## Gemini CLI
+
+```
+gemini extensions install https://github.com/eliavgalant/postly-plugin
+```
+
+Then sign in to Postly the first time Gemini uses it (`/mcp` lists it).
+
 ## What is inside
 
 `plugins/postly/`: the connector (`.mcp.json`), the skills (`skills/`) and three Claude Code commands
 (`/postly:campaign`, `/postly:leads`, `/postly:report`). This repo is published automatically from Postly's own code;
-changes made here are overwritten.
+changes made here are overwritten. At the root, `gemini-extension.json` and `GEMINI.md` are the Gemini CLI extension.
 
 Support: https://postly.solutions. License: MIT, Lead Alert, LLC.
 
@@ -49,6 +57,14 @@ Postly לבעלי עסקים: פרסום לקבוצות בפייסבוק, מעק
 `/plugin install postly --marketplace eliavgalant/postly-plugin`
 
 אחר כך מתחברים ל-Postly כש-Claude מבקש. התוסף מגיע רק לחשבון ה-Postly שלך.
+
+### ב-Gemini CLI
+
+```
+gemini extensions install https://github.com/eliavgalant/postly-plugin
+```
+
+אחר כך מתחברים ל-Postly בפעם הראשונה ש-Gemini משתמש בו (`/mcp` מציג אותו).
 
 ### ב-claude.ai, באפליקציה למחשב ובאפליקציה לטלפון
 

@@ -1,9 +1,9 @@
 {
   "name": "postly",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Postly for business owners: post to Facebook groups, follow leads and read the ads report from Claude, on your own Postly account.",
   "homepage": "https://postly.solutions",
-  "repository": "https://github.com/eliavgalant/postly",
+  "repository": "https://github.com/eliavgalant/postly-plugin",
   "license": "MIT",
   "keywords": [
     "postly",
@@ -15,5 +15,8 @@
   ],
   "author": {
     "name": "Lead Alert, LLC"
-  }
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://postly.solutions/en/privacy.html",
+  "supportUrl": "mailto:support@postly.solutions"
 }

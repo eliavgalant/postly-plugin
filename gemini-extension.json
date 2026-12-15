@@ -1,0 +1,11 @@
+{
+  "name": "postly",
+  "version": "0.1.11",
+  "description": "Postly for business owners: post to Facebook groups, follow leads and read the ads report from Gemini, on your own Postly account.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "postly": {
+      "httpUrl": "https://cjukxysdcjzweohukrqc.supabase.co/functions/v1/account-ops/mcp"
+    }
+  }
+}

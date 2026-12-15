@@ -18,7 +18,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | show_comments | תיבת התגובות | social.comments_list | social.comment_act |  |
 | show_computer | המחשב שמפרסם | computer.timeline | command.stop_posting, command.scan_groups |  |
 | show_confirm | אישור פעולה |  |  |  |
-| show_creative | קריאייטיב | creative.list, creative.read, creative.texts, creative.results | creative.text_set, creative.text_generate, creative.restore | money: creative.change (approval link only) |
+| show_creative | קריאייטיב | creative.list, creative.read, creative.texts, creative.results | creative.text_set, creative.text_generate | money: creative.change (approval link only) |
 | show_domain | דומיין | domain.check, pages.read | domain.request |  |
 | show_films | סרט לפתיח | films.read, films.search | film.request |  |
 | show_finder | קבוצות שמצאנו | finder.search, list | list.add, list.create |  |
@@ -28,7 +28,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | show_leads | פניות | leads.read | leads.status, leads.note, leads.add |  |
 | show_lists | רשימות קבוצות | list | list.create, list.add, list.remove, list.rename, list.delete |  |
 | show_media | המדיה שלי | assets.read | assets.favorite, assets.status, assets.source_archive |  |
-| show_media_request | בקשת יצירה | assets.read | assets.request, assets.request_go | not for the public directory |
+| show_media_request | בקשת יצירה | assets.read |  | not for the public directory |
 | show_posting_history | מה פורסם | posting.history |  |  |
 | show_queue | התור | schedules | schedule.pause, schedule.resume, command.post_now, schedule.duplicate, schedule.delete, schedule.restore, schedule.pause_all, schedule.resume_all |  |
 | show_result | תוצאה |  |  |  |
@@ -59,22 +59,16 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | ads.title_set | write | שינוי השם שפוסטלי מציג לקמפיין ממומן, ישר מרשימת הקמפיינים, בלי שום כתיבה למטא | ref*: string, title*: string, account_id: uuid |  |
 | ads.unmanage | write | קמפיין שנכנס לניהול ב-Postly יוצא מהניהול: הכרטיס נסגר והקמפיין נשאר כמו שהוא בפייסבוק, בלי כתיבה למטא | card_id*: uuid |  |
 | assets.avatar_delete | write | מחיקת האווטאר שלו אצל שני הספקים, והקול והפנים שלו נמחקים מהספרייה (עזב, ביקש או משך הסכמה) | account_id: uuid, reason: left/asked/withdrawn |  |
-| assets.avatar_setup | write | הקמת האווטאר שלו מההסכמה החתומה: רישום ההסכמה, שכפול הקול, הפנים, וקישור ההסכמה | account_id: uuid, consent: json, source_id: uuid, name: string, id: string |  |
-| assets.avatar_video | write | סרטון קצר שלו מדבר עברית בפנים ובקול שלו, טיוטה עד שהוא מאשר (עולה כסף אצל HeyGen) | account_id: uuid, text: string, method: twin/lipsync, aspect: 9:16/4:5/1:1/16:9, engine: string, language: he/en |  |
 | assets.favorite | write | סימון אהבתי על פריט או חומר גלם בספריית המדיה שלו, או ביטול הסימון | id*: uuid, source: boolean, on*: boolean, account_id: uuid |  |
-| assets.generate | write | תמונה חדשה אחת בספרייה שלו, כטיוטה | account_id: uuid, purpose: hero/section/gallery/logo/og/ad_square/ad_portrait/ad_story/other, aspect: 1:1/2:3/3:2/3:4/4:3/4:5/5:4/9:16/16:9/21:9, brief: json, source_ids: json, language: he/en |  |
 | assets.import | write | קריאה של עמוד האתר, עמוד הפייסבוק או האינסטגרם שלו אל חומרי הגלם שלו, עד שיאשר שהם שלו | account_id: uuid, from*: site/facebook/instagram, url: string, username: string, limit: number |  |
 | assets.overlay | write | טיוטה חדשה עם כותרת שלו על תמונה מהספרייה, בלי מודל | id*: uuid, overlay*: json, aspect: 1:1/4:5/9:16/16:9, replace: uuid, account_id: uuid |  |
 | assets.read | read | ספריית התמונות של העסק שלו | account_id: uuid, kind: image/video/avatar_video/landing_page, status: draft/awaiting_approval/approved/rejected/live/archived, limit: number, include_sources: boolean, job_id: uuid, id: uuid |  |
-| assets.request | write | בקשה ליצור סרטון או תמונה במסך המדיה: הבקשה, תוכנית קצרה לאישור, שאלות ותשובות, שינויים בתוכנית, ורעיונות מוכנים | account_id: uuid, id: uuid, kind: video/image, about: string, place: fb_post/story/status/ad/wide, style: clay/iso/neon/type3d/paper/sketch/phone/flat/toon/voxel/docu3d/cutaway/xray/scale/minimal/studio/collage/bold/gradient/pastel3d/editorial/duotone/avatar/avatar_broll/avatar_anim, length_s: number, voice: neta/callirrhoe/kore/oren/charon/puck/none/mine, text_look: text/none, places: json, brand: json, note: string, language: he/en/auto, sizes: json, plan_edit: json, answers: json, photos: json, look: string, caption_style: word/band/title/none, template_id: string, languages: json, slots: json |  |
 | assets.request_cancel | write | ביטול בקשה ליצירה שעדיין בשלב התוכנית: הבקשה נעלמת ממסך המדיה | account_id: uuid, id*: uuid |  |
-| assets.request_go | write | אישור ויצירה של בקשה שהתוכנית שלה אושרה: מתחיל להכין את הסרטון או התמונה | account_id: uuid, id*: uuid |  |
 | assets.source_archive | write | העברת חומר גלם לארכיון, או החזרתו מהארכיון | id*: uuid, on*: boolean, account_id: uuid |  |
 | assets.source_confirm | write | האישור שלו שחומר גלם בספרייה הוא שלו | id*: uuid, account_id: uuid |  |
 | assets.status | write | אישור, דחייה או העלאה לאוויר של תמונה (תמונה מאושרת יכולה לצאת בפרסום) | id*: uuid, to*: draft/awaiting_approval/approved/rejected/live/archived, note: string, account_id: uuid |  |
 | assets.strategy | write | יועץ אסטרטגיה: סריקת המודעות הממומנות של המתחרים, כיוון ו-4 רעיונות מוכנים ליצירה | account_id: uuid |  |
 | assets.upload | write | הוספת תמונה או סרטון שהוא בחר בצ'אט של העוזר לספריית המדיה שלו כחומר גלם, עם קישור חתום להעלאת הקובץ; או קריאייטיב מוכן שהכין בעצמו, שנכנס לתוצרים כמאושר | account_id: uuid, kind*: image/video/audio, mime*: string, bytes*: number, name: string, for: avatar, made: boolean |  |
-| assets.video | write | סרטון קוד מהכותרת, השורות והקריאה לפעולה, טיוטה כשהוא מוכן | account_id: uuid, video*: json, language: he/en |  |
 | billing.auto_topup_set | write | הגדרת טעינה אוטומטית של קרדיטים: פועלת או כבויה, הסף בקרדיטים והחבילה; רק ההגדרה, החיוב עצמו כבוי בנפרד | enabled*: boolean, threshold_credits: number, offer_key: string, account_id: uuid, client_key: string | approval link only |
 | billing.cart_checkout | write | פתיחת קופה אחת לעסק לכמה פריטים יחד (מנוי ופריטים חד פעמיים), עם אישור התקנון וגרסתו; לא מחייב עד שמשלמים בעמוד של Stripe | offers*: json, accept_terms*: boolean, terms_version*: string, lang: he/en, account_id: uuid |  |
 | billing.pause | write | השהיית המנוי שלו לכמה חודשים, בלי חיוב ובלי גישה בזמן ההשהיה; הנתונים נשמרים והימים ששילם חוזרים אחריה | subscription_id*: string, months*: number, account_id: uuid, client_key: string |  |
@@ -97,10 +91,8 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | computer.timeline | read | ציר זמן של המחשבים בחשבון: מתי כל מחשב היה דלוק ומתי כבוי, עם הפוסטים שלא יצאו או איחרו | days: number, install: string, gap: number |  |
 | creative.archive | write | העברת קריאייטיב לארכיון (פח עם ביטול), או החזרתו מהארכיון | account_id: uuid, id*: uuid, on*: boolean |  |
 | creative.card_set | write | תיקון התיאור של הקריאייטיב (מה רואים בו) | account_id: uuid, id*: uuid, card*: json |  |
-| creative.change | write | שינוי בקריאייטיב (שורה, מילה בכתובית, סגנון כתוביות, גודל נוסף, תמונה של סצנה, או אותו קריאייטיב בשפה השנייה): קודם המחיר, ואחרי אישור שלו הגרסה החדשה נוצרת ומחויבת בקרדיטים; ביצירה מתבנית: שינוי במסמך (סוג doc), עריכת טקסט בחינם כל עוד זו אותה מודעה | account_id: uuid, id*: uuid, change*: json, confirm: boolean, expect_quote: number, client_key: string | approval link only |
 | creative.list | read | הקריאייטיבים הממוספרים של העסק, עם הגדלים, הגרסאות והחלקים | account_id: uuid, limit: number, before: number, topic: string, archived: boolean |  |
 | creative.read | read | קריאייטיב אחד של העסק עם הגדלים, הגרסאות והחלקים | account_id: uuid, id*: uuid, variant: string |  |
-| creative.restore | write | שחזור גרסה קודמת של קריאייטיב (בחינם, שום דבר לא נמחק) | account_id: uuid, id*: uuid, asset_id: uuid, version: number, variant: string, client_key: string |  |
 | creative.results | read | התוצאות של קריאייטיב אחד בכל ההשקות שלו: צפיות ואינטראקציות, שורה לכל רשת ופורמט | creative_id*: uuid, account_id: uuid |  |
 | creative.templates | read | תבניות המדיה שהעסק יכול להשתמש בהן, עם מה שחסר בתיק העסק לכל אחת | account_id: uuid, kind: image/carousel/video, language: he/en, why_not: string |  |
 | creative.text_generate | write | יצירת שלוש הצעות טקסט לקריאייטיב ליעד אחד | account_id: uuid, id*: uuid, destination*: ad/instagram/facebook/linkedin/tiktok/threads/bluesky/youtube/pinterest/groups, language: he/en, notes: string, more: boolean |  |

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "postly": {
+      "serverUrl": "https://cjukxysdcjzweohukrqc.supabase.co/functions/v1/account-ops/mcp",
+      "url": "https://cjukxysdcjzweohukrqc.supabase.co/functions/v1/account-ops/mcp",
+      "oauth": {
+        "pkce": true,
+        "dynamicRegistration": true
+      }
+    }
+  }
+}

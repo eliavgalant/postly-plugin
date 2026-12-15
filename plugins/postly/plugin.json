@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "postly",
+  "version": "0.1.10",
+  "description": "Postly for business owners: post to Facebook groups, follow leads and read the ads report from Claude, on your own Postly account.",
+  "author": {
+    "name": "Lead Alert, LLC",
+    "url": "https://postly.solutions"
+  },
+  "homepage": "https://postly.solutions",
+  "repository": "https://github.com/eliavgalant/postly",
+  "license": "MIT",
+  "keywords": [
+    "postly",
+    "facebook-groups",
+    "leads",
+    "ads",
+    "marketing",
+    "small-business"
+  ],
+  "extensions": {
+    "com.openai": {
+      "displayName": "Postly",
+      "shortDescription": "Post to Facebook groups, follow leads and read your ads report.",
+      "longDescription": "Connects your own Postly account: prepare and schedule group campaigns, write the posts, check your leads and read your ads report. Every post is shown before it goes out, and anything that costs money goes only through an approval link you open yourself.",
+      "developerName": "Lead Alert, LLC",
+      "category": "Productivity",
+      "websiteURL": "https://postly.solutions",
+      "privacyPolicyURL": "https://postly.solutions/en/privacy.html"
+    }
+  }
+}

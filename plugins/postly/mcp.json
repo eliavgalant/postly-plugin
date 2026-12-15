@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "postly": {
+      "type": "streamable-http",
+      "url": "https://cjukxysdcjzweohukrqc.supabase.co/functions/v1/account-ops/mcp"
+    }
+  }
+}

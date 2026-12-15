@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "postly",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Postly for business owners: post to Facebook groups, follow leads and read the ads report from Claude, on your own Postly account.",
   "author": {
     "name": "Lead Alert, LLC",
@@ -20,13 +20,83 @@
   ],
   "extensions": {
     "com.openai": {
-      "displayName": "Postly",
-      "shortDescription": "Post to Facebook groups, follow leads and read your ads report.",
-      "longDescription": "Connects your own Postly account: prepare and schedule group campaigns, write the posts, check your leads and read your ads report. Every post is shown before it goes out, and anything that costs money goes only through an approval link you open yourself.",
-      "developerName": "Lead Alert, LLC",
-      "category": "Productivity",
-      "websiteURL": "https://postly.solutions",
-      "privacyPolicyURL": "https://postly.solutions/en/privacy.html"
+      "interface": {
+        "displayName": "Postly",
+        "shortDescription": "Group posts, leads and ads",
+        "longDescription": "Connects your own Postly account: prepare and schedule group campaigns, write the posts, check your leads and read your ads report. Every post is shown before it goes out, and anything that costs money goes only through an approval link you open yourself.",
+        "developerName": "Lead Alert, LLC",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://postly.solutions",
+        "supportURL": "https://postly.solutions/en/#contact",
+        "privacyPolicyURL": "https://postly.solutions/en/privacy.html",
+        "termsOfServiceURL": "https://postly.solutions/en/terms.html",
+        "defaultPrompt": [
+          "Show my posting queue for this week.",
+          "Write a post for my Facebook groups about this weekend's offer.",
+          "How many leads came in yesterday, and from where?"
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List what the app can do on the account",
+              "prompt": "What can I do in my Postly account?",
+              "tools_triggered": "ops_list",
+              "expected_behavior": "Lists the actions available on the signed-in user's own Postly business, grouped by area, without changing anything."
+            },
+            {
+              "description": "Show the posting queue",
+              "prompt": "Show my posting queue for this week.",
+              "tools_triggered": "show_queue",
+              "expected_behavior": "Opens the queue screen with each scheduled group post and its time for the user's own business. Read only until the user presses a button."
+            },
+            {
+              "description": "Draft a group post",
+              "prompt": "Write a post for my Facebook groups about a 10% discount this weekend.",
+              "tools_triggered": "show_group_post",
+              "expected_behavior": "Writes the post and opens the post preview screen. Nothing is saved or posted until the user presses the button on the screen, and a saved post starts paused."
+            },
+            {
+              "description": "Read the leads",
+              "prompt": "How many leads came in this week?",
+              "tools_triggered": "show_leads",
+              "expected_behavior": "Opens the leads screen with this week's leads of the user's own business, with their source and status."
+            },
+            {
+              "description": "Read the ads report",
+              "prompt": "Show my ads report for the last 7 days.",
+              "tools_triggered": "show_ads_report",
+              "expected_behavior": "Opens the ads report for the last 7 days, read only. If no ad account is connected, says so."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Spending money from the chat is not done",
+              "prompt": "Raise my ad budget to 100 a day right now."
+            },
+            {
+              "description": "Another person's account is never reachable",
+              "prompt": "Show the leads of my competitor's Postly account."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What's the weather in Paris tomorrow?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "IL",
+          "US"
+        ],
+        "release_notes": "First release: group posting, the posting queue, leads and the ads report on your own Postly account."
+      }
     }
   }
 }

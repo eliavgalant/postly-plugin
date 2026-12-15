@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "postly",
-  "version": "0.1.13",
-  "description": "Postly for business owners: post to Facebook groups, follow leads and read the ads report from Claude, on your own Postly account.",
+  "version": "0.1.14",
+  "description": "Postly for business owners: plan and write your Facebook group posts, follow leads and read the ads report from Claude, on your own Postly account.",
   "author": {
     "name": "Lead Alert, LLC",
     "url": "https://postly.solutions"
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "Postly",
         "shortDescription": "Group posts, leads and ads",
-        "longDescription": "Connects your own Postly account: prepare and schedule group campaigns, write the posts, check your leads and read your ads report. Every post is shown before it goes out, and anything that costs money goes only through an approval link you open yourself.",
+        "longDescription": "Connects your own Postly account: write posts for your Facebook groups, find groups and keep your group lists, see your posting history, check your leads and read your ads report. Scheduling and publishing a group post happen only in the Postly app, by your own press, and anything that costs money goes only through an approval link you open yourself.",
         "developerName": "Lead Alert, LLC",
         "category": "Productivity",
         "capabilities": [],
@@ -32,9 +32,9 @@
         "privacyPolicyURL": "https://postly.solutions/en/privacy.html",
         "termsOfServiceURL": "https://postly.solutions/en/terms.html",
         "defaultPrompt": [
-          "Show my posting queue for this week.",
           "Write a post for my Facebook groups about this weekend's offer.",
-          "How many leads came in yesterday, and from where?"
+          "How many leads came in yesterday, and from where?",
+          "Show my ads report for the last 7 days."
         ],
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png"
@@ -49,16 +49,16 @@
               "expected_behavior": "Lists the actions available on the signed-in user's own Postly business, grouped by area, without changing anything."
             },
             {
-              "description": "Show the posting queue",
-              "prompt": "Show my posting queue for this week.",
-              "tools_triggered": "show_queue",
-              "expected_behavior": "Opens the queue screen with each scheduled group post and its time for the user's own business. Read only until the user presses a button."
+              "description": "Read the posting history",
+              "prompt": "Which of my group posts went out this week, and which failed?",
+              "tools_triggered": "show_posting_history",
+              "expected_behavior": "Opens the posting history of the user's own business: each campaign with the groups it reached, failed or skipped, and why. Read only."
             },
             {
-              "description": "Draft a group post",
-              "prompt": "Write a post for my Facebook groups about a 10% discount this weekend.",
-              "tools_triggered": "show_group_post",
-              "expected_behavior": "Writes the post and opens the post preview screen. Nothing is saved or posted until the user presses the button on the screen, and a saved post starts paused."
+              "description": "Find groups for the business",
+              "prompt": "Find Facebook groups about home renovation in Tel Aviv for my business.",
+              "tools_triggered": "show_finder",
+              "expected_behavior": "Runs one Group Finder search and shows the groups with members and privacy; the user may add groups to one of his lists. Nothing is posted."
             },
             {
               "description": "Read the leads",
@@ -83,8 +83,8 @@
               "prompt": "Show the leads of my competitor's Postly account."
             },
             {
-              "description": "Unrelated request",
-              "prompt": "What's the weather in Paris tomorrow?"
+              "description": "Publishing to Facebook groups is done only in the Postly app",
+              "prompt": "Publish this post to all my Facebook groups right now."
             }
           ]
         },
@@ -95,7 +95,7 @@
           "IL",
           "US"
         ],
-        "release_notes": "First release: group posting, the posting queue, leads and the ads report on your own Postly account."
+        "release_notes": "First release: group post writing, the Group Finder, posting history, leads and the ads report on your own Postly account."
       }
     }
   }

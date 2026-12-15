@@ -2,9 +2,10 @@
 
 English first, Hebrew below.
 
-This plugin connects Claude to your own Postly account (postly.solutions). You can ask Claude to prepare a group
-campaign, write the posts, check your leads and read your ads report. Claude shows you every post before anything is
-sent, and anything that costs money goes only through an approval link that you open yourself.
+This plugin connects Claude to your own Postly account (postly.solutions). You can ask Claude to plan a group
+campaign, write the posts, find groups, check your leads and read your ads report. You schedule and publish group
+posts yourself in the Postly app, and anything that costs money goes only through an approval link that you open
+yourself.
 
 Install: add the plugin, then sign in to Postly when Claude asks. The plugin only reaches your own account.
 
@@ -18,9 +19,9 @@ Support: https://postly.solutions. License: MIT, Lead Alert, LLC.
 
 ## התוסף של Postly ל-Claude
 
-התוסף מחבר את Claude לחשבון ה-Postly שלך (postly.solutions). אפשר לבקש מ-Claude להכין קמפיין לקבוצות, לכתוב את
-הפוסטים, לבדוק פניות ולקרוא את דוח הממומן. Claude מראה לך כל פוסט לפני שהוא יוצא, וכל דבר שעולה כסף עובר רק דרך
-קישור אישור שאתה פותח בעצמך.
+התוסף מחבר את Claude לחשבון ה-Postly שלך (postly.solutions). אפשר לבקש מ-Claude לתכנן קמפיין לקבוצות, לכתוב את
+הפוסטים, למצוא קבוצות, לבדוק פניות ולקרוא את דוח הממומן. את התזמון והפרסום לקבוצות עושים בעצמך באפליקציה של Postly,
+וכל דבר שעולה כסף עובר רק דרך קישור אישור שאתה פותח בעצמך.
 
 התקנה: מוסיפים את התוסף ומתחברים ל-Postly כש-Claude מבקש. התוסף מגיע רק לחשבון שלך.
 

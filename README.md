@@ -1,8 +1,8 @@
 # Postly plugin for Claude
 
-English first, Hebrew below. Version 0.1.13.
+English first, Hebrew below. Version 0.1.14.
 
-Postly for business owners: post to Facebook groups, follow leads and read the ads report from Claude, on your own Postly account.
+Postly for business owners: plan and write your Facebook group posts, follow leads and read the ads report from Claude, on your own Postly account.
 
 ## Claude Code
 
@@ -44,7 +44,7 @@ Support: https://postly.solutions. License: MIT, Lead Alert, LLC.
 
 ## התוסף של Postly ל-Claude
 
-Postly לבעלי עסקים: פרסום לקבוצות בפייסבוק, מעקב אחרי פניות וקריאת דוח הממומן, בחשבון ה-Postly שלך.
+Postly לבעלי עסקים: תכנון וכתיבה של פוסטים לקבוצות בפייסבוק, מעקב אחרי פניות וקריאת דוח הממומן, בחשבון ה-Postly שלך.
 
 ### ב-Claude Code
 

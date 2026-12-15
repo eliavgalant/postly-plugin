@@ -10,8 +10,9 @@ The full list of actions and screens is in `references/ops-map.md`; read it when
 
 ## Rules that always apply
 
-1. **Preview before any send.** Show the full post, the groups and the time, and wait for a clear yes before anything
-   goes out or is scheduled to go out.
+1. **Group posts are scheduled in the app, not here.** From this chat you write the post and pick the groups; he
+   schedules and publishes it himself in the Postly app (https://postly.solutions/app/). Before any other change to
+   his account, show what will change and wait for a clear yes.
 2. **Money only through the approval link.** Never raise a budget, switch on an ad, pay or change billing yourself.
    Show the proposal and give him the approval link from the gate; he opens it himself. Ops marked
    `approval link only` in the map are never run by you.
@@ -27,12 +28,12 @@ The full list of actions and screens is in `references/ops-map.md`; read it when
 
 | He asks | Screen | Actions |
 |---|---|---|
-| to post to groups, a new campaign | show_group_post | `schedule.create`, `schedule.groups.set` |
-| what is waiting or running | show_queue | `op:schedules`, `schedule.pause`, `schedule.resume` |
+| to post to groups, a new campaign | | write it here (skill `group-campaign`); he schedules it in the Postly app |
+| what is waiting or running | | `op:schedules` (read only; changes are made in the app's queue) |
 | what was published, what failed | show_posting_history | `posting.history` |
 | his group lists | show_lists | `op:lists` |
 | groups we found for him | show_finder | |
-| is the posting computer on | show_computer | `computer.timeline` |
+| is the posting computer on | | `computer.timeline` |
 | his leads | show_leads | `leads.read`, `leads.status`, `leads.note` |
 | the ads report | show_ads_report | `ads.read` |
 | his images and videos | show_media | |

@@ -16,13 +16,11 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | show_billing | חיוב | billing.summary |  | money: billing.portal, billing.checkout (approval link only) |
 | show_business | תיק העסק | business.facts_read, business.brief | business.fact_set, business.fill_from_link |  |
 | show_comments | תיבת התגובות | social.comments_list | social.comment_act |  |
-| show_computer | המחשב שמפרסם | computer.timeline | command.stop_posting, command.scan_groups |  |
 | show_confirm | אישור פעולה |  |  |  |
 | show_creative | קריאייטיב | creative.list, creative.read, creative.texts, creative.results | creative.text_set, creative.text_generate | money: creative.change (approval link only) |
 | show_domain | דומיין | domain.check, pages.read | domain.request |  |
 | show_films | סרט לפתיח | films.read, films.search | film.request |  |
 | show_finder | קבוצות שמצאנו | finder.search, list | list.add, list.create |  |
-| show_group_post | פוסט לקבוצות | schedule, list | schedule.create, schedule.resume, schedule.pause, schedule.text, schedule.reschedule, schedule.groups.set, schedule.groups.remove, schedule.media.remove, schedule.comment, schedule.rename |  |
 | show_launch | פוסט לפני שליחה | social.read, social.launch_plan, social.best_time | social.launch, social.post |  |
 | show_launch_results | תוצאות השקה | social.launches, creative.results |  |  |
 | show_leads | פניות | leads.read | leads.status, leads.note, leads.add |  |
@@ -30,7 +28,6 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | show_media | המדיה שלי | assets.read | assets.favorite, assets.status, assets.source_archive |  |
 | show_media_request | בקשת יצירה | assets.read |  | not for the public directory |
 | show_posting_history | מה פורסם | posting.history |  |  |
-| show_queue | התור | schedules | schedule.pause, schedule.resume, command.post_now, schedule.duplicate, schedule.delete, schedule.restore, schedule.pause_all, schedule.resume_all |  |
 | show_result | תוצאה |  |  |  |
 | show_setup | מה הדבר הבא | setup.map | setup.goal_set |  |
 | show_site | האתר שלי | pages.read, page.preview | pages.undo, pages.restore, page.archive, page.unarchive | money: pages.publish (approval link only) |
@@ -83,11 +80,6 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | catalog.read | read | סוגי עסק, עיצובים, מראות, צבעים, גופנים, התאמה אישית, חלקים ופעולות | what*: types/designs/looks/palettes/fonts/styles/blocks/actions/brand_palettes/tracking, type: clinic/trades/food/beauty/events/realestate/legal/fitness, look: a/b/c/d/e/f/g/h/i/j/k/l/m, lang: he/en, colors: string |  |
 | changes.approve | write | ההסכמה שלו להצעה של העסק (דרגה 2): הפונקציה של הפעולה המוצעת מבצעת אותה | changeId*: number, note: string | approval link only |
 | changes.reject | write | הסירוב שלו להצעה של העסק (דרגה 2): נדחית, סופי | changeId*: number, note: string |  |
-| command.cancel | write | ביטול פקודה שעוד לא נלקחה | command_id*: uuid |  |
-| command.post_now | write | פרסום עכשיו של פוסט מהתור, פעם אחת, בלי לשנות את התזמון (כמו ➤ באפליקציה) | schedule_id*: string, during_pause: boolean |  |
-| command.scan_groups | write | פקודת סריקת קבוצות למחשב |  |  |
-| command.stop_posting | write | עצירת הקמפיין שרץ עכשיו |  |  |
-| command.stop_scan | write | עצירת סריקת קבוצות |  |  |
 | computer.timeline | read | ציר זמן של המחשבים בחשבון: מתי כל מחשב היה דלוק ומתי כבוי, עם הפוסטים שלא יצאו או איחרו | days: number, install: string, gap: number |  |
 | creative.archive | write | העברת קריאייטיב לארכיון (פח עם ביטול), או החזרתו מהארכיון | account_id: uuid, id*: uuid, on*: boolean |  |
 | creative.card_set | write | תיקון התיאור של הקריאייטיב (מה רואים בו) | account_id: uuid, id*: uuid, card*: json |  |
@@ -142,30 +134,9 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | pages.results_read | read | מה העמוד שלו עשה ב-7 או ב-30 הימים האחרונים: ביקורים וצפיות ביום, פניות ביום, אחוז המרה, ומאיפה הגיעו (לפי הכתובת שנכנסו אליה, אף פעם לא לפי האתר המפנה) | pageId*: uuid, days: 7/30 |  |
 | pages.undo | write | ביטול של שינוי אחד שנרשם בטיוטה של העמוד שלו | pageId*: uuid, changeId*: number, baseDraftVersion*: number |  |
 | pixel.self | write | הפעלה או כיבוי של הפיקסל של Meta בעמודים של העסק (ובחירה כשיש יותר מאחד) בידי בעל העסק עצמו במצב מתקדם: אותם סימונים של pixel.choose ו-pixel.pages_on של הצוות, רק בשורות של העסק שלו. מגיע לעמוד באוויר בפרסום הבא | pageId*: uuid, on*: boolean, pixel: string |  |
-| posting.command_cancel | write | ביטול פקודה שעוד לא נלקחה, כשהבעלים עורך בשם הלקוח | id*: uuid |  |
-| posting.command_send | write | שליחת פקודה למחשב של הלקוח מהאפליקציה, כשהבעלים עורך בשמו | kind*: read_post/post_now/run_scheduled/scan_groups/switch_actor/stop_posting/stop_scan/pause_posting/resume_posting, payload: json, target*: string |  |
-| posting.computer_remove | write | הסרת מחשב מחשבון הלקוח | install*: string |  |
 | posting.history | read | היסטוריית הפרסום: הקמפיינים שרצו בימים האחרונים, כמה קבוצות, כמה עלו, נכשלו ודולגו | days: number, tz: string |  |
-| posting.schedule_save | write | שמירה של פוסט מתוזמן שהלקוח עורך: חדש, עריכה, זמן חדש, השהיה, שם, שכפול, מחיקה רכה | mode*: update/upsert/insert, id: string, patch: json, row: json |  |
-| posting.state_put | write | שמירה של הגדרה שהלקוח עורך באפליקציית הפרסום (רשימות קבוצות, תבניות, אפשרויות פרסום, שפה): אותו מפתח, אותו ערך ואותו rev | key*: string, value: json, base_rev: number |  |
 | profile.set | write | עדכון שם / טלפון בפרופיל | name: string, phone: string |  |
 | schedule | read | פוסט מתוזמן אחד במלואו, עם קישורים לתמונות | schedule_id*: string, full: boolean |  |
-| schedule.comment | write | החלפת התגובה הראשונה של פוסט מתוזמן | schedule_id*: string, text: string, clear: boolean, spintax_ok: boolean |  |
-| schedule.create | write | פוסט מתוזמן חדש (טקסט, קבוצות, מועד; מושהה כברירת מחדל) | text*: string, time*: string, day: string, frequency: once/daily/weekly, weekdays: json, tz: string, urls: json, list: string, name: string, media_from: string, spintax_ok: boolean |  |
-| schedule.delete | write | מחיקת פוסט מתוזמן (אפשר לשחזר) | schedule_id*: string |  |
-| schedule.duplicate | write | שכפול פוסט (העותק מושהה) | schedule_id*: string |  |
-| schedule.groups.remove | write | הסרת קבוצות מפוסט מתוזמן | schedule_id*: string, urls*: json |  |
-| schedule.groups.set | write | קביעת רשימת הקבוצות של פוסט (קישורים או רשימה) | schedule_id*: string, urls: json, list: string |  |
-| schedule.media.remove | write | הסרת תמונות או סרטון מפוסט מתוזמן | schedule_id*: string, keys: json, all: boolean |  |
-| schedule.pause | write | השהיית פוסט מתוזמן | schedule_id*: string |  |
-| schedule.pause_all | write | השהיית כל הקמפיינים (כמו בתור: ל-24/48 שעות, שבוע, שבועיים, חודש או ללא הגבלה) | hours: number, tz: il/ny |  |
-| schedule.rename | write | שינוי השם הפנימי של פוסט | schedule_id*: string, name: string |  |
-| schedule.reschedule | write | שינוי מועד / תדירות של פוסט מתוזמן | schedule_id*: string, time*: string, day: string, frequency: once/daily/weekly, weekdays: json, tz: string |  |
-| schedule.restore | write | שחזור פוסט שנמחק | schedule_id*: string |  |
-| schedule.resume | write | חידוש פוסט מתוזמן מושהה | schedule_id*: string |  |
-| schedule.resume_all | write | סיום ההשהיה הכללית (כמו 'חידוש עכשיו' בתור): רק מה שההשהיה השהתה |  |  |
-| schedule.run_now | write | פרסום עכשיו של פוסט מתוזמן חד-פעמי (כמו ▶ בתור) | schedule_id*: string, during_pause: boolean, tz: string |  |
-| schedule.text | write | החלפת הטקסט של פוסט מתוזמן | schedule_id*: string, text*: string, spintax_ok: boolean |  |
 | schedules | read | הפוסטים המתוזמנים |  |  |
 | setup.goal_set | write | מצב של מטרת הקמה אחת: הוצעה, התקבלה, נדחתה (אחר כך) או לא מעניינת | account_id: uuid, goal*: string, action*: offered/accepted/later/not_interested |  |
 | setup.map | read | מפת ההקמה של העסק: מה כבר מוכן ומה הדבר הבא | account_id: uuid |  |

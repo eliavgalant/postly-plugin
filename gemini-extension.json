@@ -1,6 +1,6 @@
 {
   "name": "postly",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Postly for business owners: plan and write your Facebook group posts, follow leads and read the ads report from Gemini, on your own Postly account.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

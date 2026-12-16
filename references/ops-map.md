@@ -64,7 +64,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | assets.source_archive | write | העברת חומר גלם לארכיון, או החזרתו מהארכיון | id*: uuid, on*: boolean, account_id: uuid |  |
 | assets.source_confirm | write | האישור שלו שחומר גלם בספרייה הוא שלו | id*: uuid, account_id: uuid |  |
 | assets.status | write | אישור, דחייה או העלאה לאוויר של תמונה (תמונה מאושרת יכולה לצאת בפרסום) | id*: uuid, to*: draft/awaiting_approval/approved/rejected/live/archived, note: string, account_id: uuid |  |
-| assets.strategy | write | יועץ אסטרטגיה: סריקת המודעות הממומנות של המתחרים, כיוון ו-4 רעיונות מוכנים ליצירה | account_id: uuid, track: ads/reels/mine/reviews, topic: string, study_id: uuid, kind: scan/more/auto |  |
+| assets.strategy | write | יועץ אסטרטגיה: סריקת המודעות הממומנות של המתחרים, כיוון ו-4 רעיונות מוכנים ליצירה | account_id: uuid, track: ads/reels/tiktok/mine/reviews, topic: string, study_id: uuid, kind: scan/more/auto |  |
 | assets.strategy_edit | write | סימון רעיונות של איתן (אהבתי, לא אהבתי, השתמשתי), סריקה שבועית לנושא והסתרת נושא | account_id: uuid, id: uuid, status: new/liked/disliked/used, note: string, study_id: uuid, on: boolean |  |
 | assets.upload | write | הוספת תמונה או סרטון שהוא בחר בצ'אט של העוזר לספריית המדיה שלו כחומר גלם, עם קישור חתום להעלאת הקובץ; או קריאייטיב מוכן שהכין בעצמו, שנכנס לתוצרים כמאושר | account_id: uuid, kind*: image/video/audio, mime*: string, bytes*: number, name: string, for: avatar, made: boolean |  |
 | billing.auto_topup_set | write | הגדרת טעינה אוטומטית של קרדיטים: פועלת או כבויה, הסף בקרדיטים והחבילה; רק ההגדרה, החיוב עצמו כבוי בנפרד | enabled*: boolean, threshold_credits: number, offer_key: string, account_id: uuid, client_key: string | approval link only |

@@ -1,6 +1,6 @@
 # Postly plugin for Claude
 
-English first, Hebrew below. Version 0.1.16.
+English first, Hebrew below. Version 0.1.17.
 
 Postly for business owners: plan and write your Facebook group posts, follow leads and read the ads report from Claude, on your own Postly account.
 

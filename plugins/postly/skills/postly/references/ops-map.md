@@ -146,6 +146,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | schedules | read | הפוסטים המתוזמנים |  |  |
 | setup.goal_set | write | מצב של מטרת הקמה אחת: הוצעה, התקבלה, נדחתה (אחר כך) או לא מעניינת | account_id: uuid, goal*: string, action*: offered/accepted/later/not_interested |  |
 | setup.map | read | מפת ההקמה של העסק: מה כבר מוכן ומה הדבר הבא | account_id: uuid |  |
+| site.service_request | write | בקשה מהצוות לבנות אתר או דף נחיתה, או סבב תיקונים לעמוד (האתר כשירות) | kind*: build/revision, accountId: uuid, pageKind: site/landing, pageId: uuid, text: string |  |
 | smartlead.read | read | קריאה בלבד מ-Smartlead עבור השיווק של בעל הפלטפורמה: קמפיינים, סטטיסטיקות, רצפי מיילים, הלידים של קמפיין, היסטוריית הודעות ותשובות, ותיבות הדואר. מפתח ייעודי של השער, בלי כתיבה, ורק לבעל הפלטפורמה | what*: campaigns/campaign/statistics/analytics/sequences/leads/message_history/campaign_email_accounts/email_accounts/warmup_stats, campaign_id: number, lead_id: number, email_account_id: number, limit: number, offset: number, account_id: uuid |  |
 | social.auto_rule_delete | write | מחיקת תגובה אוטומטית לפי מילה (היומן שומר אותה, אפשר להחזיר) | id*: uuid |  |
 | social.auto_rule_order | write | סדר התגובות האוטומטיות לפי מילה (הראשונה שמתאימה עונה) | ids*: json, account_id: uuid |  |

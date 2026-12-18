@@ -56,6 +56,10 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | ads.title_set | write | שינוי השם שפוסטלי מציג לקמפיין ממומן, ישר מרשימת הקמפיינים, בלי שום כתיבה למטא | ref*: string, title*: string, account_id: uuid |  |
 | ads.unmanage | write | קמפיין שנכנס לניהול ב-Postly יוצא מהניהול: הכרטיס נסגר והקמפיין נשאר כמו שהוא בפייסבוק, בלי כתיבה למטא | card_id*: uuid |  |
 | assets.avatar_delete | write | מחיקת האווטאר שלו אצל שני הספקים, והקול והפנים שלו נמחקים מהספרייה (עזב, ביקש או משך הסכמה) | account_id: uuid, reason: left/asked/withdrawn |  |
+| assets.avatar_look_create | write | מראה חדש לאווטאר מאותה תמונה: חבילה מוכנה או מראה מהמילים שלו (עולה קרדיטים) | account_id: uuid, kind: pack/prompt, template_id: string, prompt: string, aspect: 9:16/16:9 |  |
+| assets.avatar_look_delete | write | מחיקת מראה אחד של האווטאר שלו | account_id: uuid, look_id: uuid |  |
+| assets.avatar_look_use | write | בחירת המראה שבו האווטאר מצולם בסרטונים | account_id: uuid, look_id: string |  |
+| assets.avatar_looks | read | המראות של האווטאר שלו, והחבילות המוכנות שאפשר להוסיף | account_id: uuid |  |
 | assets.favorite | write | סימון אהבתי על פריט או חומר גלם בספריית המדיה שלו, או ביטול הסימון | id*: uuid, source: boolean, on*: boolean, account_id: uuid |  |
 | assets.import | write | קריאה של עמוד האתר, עמוד הפייסבוק או האינסטגרם שלו אל חומרי הגלם שלו, עד שיאשר שהם שלו | account_id: uuid, from*: site/facebook/instagram, url: string, username: string, limit: number |  |
 | assets.overlay | write | טיוטה חדשה עם כותרת שלו על תמונה מהספרייה, בלי מודל | id*: uuid, overlay*: json, aspect: 1:1/4:5/9:16/16:9, replace: uuid, account_id: uuid |  |

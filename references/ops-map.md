@@ -74,6 +74,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | billing.auto_topup_set | write | הגדרת טעינה אוטומטית של קרדיטים: פועלת או כבויה, הסף בקרדיטים והחבילה; רק ההגדרה, החיוב עצמו כבוי בנפרד | enabled*: boolean, threshold_credits: number, offer_key: string, account_id: uuid, client_key: string | approval link only |
 | billing.cart_checkout | write | פתיחת קופה אחת לעסק לכמה פריטים יחד (מנוי ופריטים חד פעמיים), עם אישור התקנון וגרסתו; לא מחייב עד שמשלמים בעמוד של Stripe | offers*: json, accept_terms*: boolean, terms_version*: string, lang: he/en, account_id: uuid |  |
 | billing.pause | write | השהיית המנוי שלו לכמה חודשים, בלי חיוב ובלי גישה בזמן ההשהיה; הנתונים נשמרים והימים ששילם חוזרים אחריה | subscription_id*: string, months*: number, account_id: uuid, client_key: string |  |
+| billing.plan_view | read | המסלול של העסק והיכולות שפתוחות לו עכשיו, קריאה אחת של האפליקציה בעלייה; קריאה בלבד | account_id: uuid |  |
 | billing.resume | write | חידוש מנוי שהשהה בעצמו, עכשיו; הימים ששילם וחסרו לו חוזרים | subscription_id*: string, account_id: uuid, client_key: string | approval link only |
 | billing.save_offer | write | קבלת הצעת השימור בשלב הביטול: הקופון של הקטלוג על המנוי שלו, פעם אחת למנוי; לא מבטל ולא מסתיר את הביטול | subscription_id*: string, account_id: uuid, client_key: string | approval link only |
 | billing.summary | read | מסך החיוב של העסק בקריאה אחת: מה יש לו ובאיזה מצב, הארנק, השימוש מול המגבלה, החשבוניות האחרונות, אם יש כרטיס, הצעת השימור והטעינה האוטומטית; קריאה בלבד | account_id: uuid |  |

@@ -139,6 +139,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | pages.restore | write | הטיוטה שלו מקבלת את התוכן של גרסה שפורסמה (את הפרסום עושה pages.publish) | pageId*: uuid, version*: number, baseDraftVersion*: number |  |
 | pages.results_read | read | מה העמוד שלו עשה ב-7 או ב-30 הימים האחרונים: ביקורים וצפיות ביום, פניות ביום, אחוז המרה, ומאיפה הגיעו (לפי הכתובת שנכנסו אליה, אף פעם לא לפי האתר המפנה) | pageId*: uuid, days: 7/30 |  |
 | pages.undo | write | ביטול של שינוי אחד שנרשם בטיוטה של העמוד שלו | pageId*: uuid, changeId*: number, baseDraftVersion*: number |  |
+| pages.version_publish | write | בחירת הגרסה שעולה לאוויר באתר שנבנה מאפס: גרסה שכבר הועלתה לעמוד (באוויר או לא) מוחלפת באתר החי (תור לפרסום, בלי גרסה חדשה) | pageId*: uuid, version*: number |  |
 | pixel.self | write | הפעלה או כיבוי של הפיקסל של Meta בעמודים של העסק (ובחירה כשיש יותר מאחד) בידי בעל העסק עצמו במצב מתקדם: אותם סימונים של pixel.choose ו-pixel.pages_on של הצוות, רק בשורות של העסק שלו. מגיע לעמוד באוויר בפרסום הבא | pageId*: uuid, on*: boolean, pixel: string |  |
 | posting.history | read | היסטוריית הפרסום: הקמפיינים שרצו בימים האחרונים, כמה קבוצות, כמה עלו, נכשלו ודולגו | days: number, tz: string |  |
 | profile.set | write | עדכון שם / טלפון בפרופיל | name: string, phone: string |  |

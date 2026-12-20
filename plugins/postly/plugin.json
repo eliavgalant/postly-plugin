@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "postly",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "description": "Postly for business owners: plan and write your Facebook group posts, follow leads and read the ads report from Claude, on your own Postly account.",
   "author": {
     "name": "Lead Alert, LLC",

@@ -64,7 +64,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | assets.import | write | קריאה של עמוד האתר, עמוד הפייסבוק או האינסטגרם שלו אל חומרי הגלם שלו, עד שיאשר שהם שלו | account_id: uuid, from*: site/facebook/instagram, url: string, username: string, limit: number |  |
 | assets.overlay | write | טיוטה חדשה עם כותרת שלו על תמונה מהספרייה, בלי מודל | id*: uuid, overlay*: json, aspect: 1:1/4:5/9:16/16:9, replace: uuid, account_id: uuid |  |
 | assets.read | read | ספריית התמונות של העסק שלו | account_id: uuid, kind: image/video/avatar_video/landing_page, status: draft/awaiting_approval/approved/rejected/live/archived, limit: number, include_sources: boolean, job_id: uuid, id: uuid, only: liked |  |
-| assets.request_cancel | write | ביטול בקשה ליצירה שעדיין בשלב התוכנית: הבקשה נעלמת ממסך המדיה | account_id: uuid, id*: uuid |  |
+| assets.request_cancel | write | ביטול בקשה ליצירה שעדיין בשלב התוכנית או שנכשלה: הבקשה נעלמת ממסך המדיה | account_id: uuid, id*: uuid |  |
 | assets.source_archive | write | העברת חומר גלם לארכיון, או החזרתו מהארכיון | id*: uuid, on*: boolean, account_id: uuid |  |
 | assets.source_confirm | write | האישור שלו שחומר גלם בספרייה הוא שלו | id*: uuid, account_id: uuid |  |
 | assets.status | write | אישור, דחייה או העלאה לאוויר של תמונה (תמונה מאושרת יכולה לצאת בפרסום) | id*: uuid, to*: draft/awaiting_approval/approved/rejected/live/archived, note: string, account_id: uuid |  |

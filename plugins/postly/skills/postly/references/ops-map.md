@@ -81,7 +81,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | business.brief | read | תקציר תיק העסק | account_id: uuid, lang: he/en |  |
 | business.fact_set | write | עובדה בתיק העסק (למשל שם העסק): קביעה או סגירה, עם גרסה ותיעוד | accountId: uuid, kind*: business/offer/place/hours/contact/links/brand/site, key*: string, value: json, close: boolean |  |
 | business.facts_read | read | קריאת תיק העסק | account_id: uuid |  |
-| business.fill_from_link | write | מילוי מהיר של תיק העסק מקישור: קריאה אחת של האתר, האינסטגרם, דף הפייסבוק או גוגל מפות, והצעת ערכים לאישור בלבד (שום ערך לא נשמר) | accountId: uuid, urls*: json |  |
+| business.fill_from_link | write | מילוי מהיר של תיק העסק מקישור או מקובץ PDF: קריאה אחת של האתר, האינסטגרם, דף הפייסבוק, גוגל מפות או הקובץ, והצעת ערכים לאישור בלבד (שום ערך לא נשמר) | accountId: uuid, urls: json, pdf: json |  |
 | business.name | read | שם העסק שלו, לברכה באפליקציה | account_id: uuid |  |
 | catalog.read | read | סוגי עסק, עיצובים, מראות, צבעים, גופנים, התאמה אישית, חלקים ופעולות | what*: types/designs/looks/palettes/fonts/styles/blocks/actions/brand_palettes/tracking, type: clinic/trades/food/beauty/events/realestate/legal/fitness, look: a/b/c/d/e/f/g/h/i/j/k/l/m, lang: he/en, colors: string |  |
 | changes.approve | write | ההסכמה שלו להצעה של העסק (דרגה 2): הפונקציה של הפעולה המוצעת מבצעת אותה | changeId*: number, note: string | approval link only |

@@ -1,6 +1,6 @@
 {
   "name": "postly",
-  "version": "0.1.24",
+  "version": "0.1.25",
   "description": "Postly for business owners: plan and write your Facebook group posts, follow leads and read the ads report from Claude, on your own Postly account.",
   "homepage": "https://postly.solutions",
   "repository": "https://github.com/eliavgalant/postly-plugin",

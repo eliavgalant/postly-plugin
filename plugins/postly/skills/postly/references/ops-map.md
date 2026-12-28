@@ -78,6 +78,8 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | billing.resume | write | חידוש מנוי שהשהה בעצמו, עכשיו; הימים ששילם וחסרו לו חוזרים | subscription_id*: string, account_id: uuid, client_key: string | approval link only |
 | billing.save_offer | write | קבלת הצעת השימור בשלב הביטול: הקופון של הקטלוג על המנוי שלו, פעם אחת למנוי; לא מבטל ולא מסתיר את הביטול | subscription_id*: string, account_id: uuid, client_key: string | approval link only |
 | billing.summary | read | מסך החיוב של העסק בקריאה אחת: מה יש לו ובאיזה מצב, הארנק, השימוש מול המגבלה, החשבוניות האחרונות, אם יש כרטיס, הצעת השימור והטעינה האוטומטית; קריאה בלבד | account_id: uuid |  |
+| billing.upgrade | write | שדרוג בלחיצה משבוע הניסיון: המסלול והתקופה שבחר, בהנחת הסדנה, וחיוב מיידי של הכרטיס השמור אחרי אישור הנוסח; כרטיס שנדחה משאיר אותו בשבוע הניסיון | plan: basic/pro/business/premium, i: q/y, consent: string, lang: he/en, client_key: string, finish: boolean, stop: boolean, account_id: uuid | approval link only |
+| billing.upgrade_view | read | עמוד השדרוג בלחיצה למי שבשבוע הניסיון: שמונה המחירים, הכרטיס השמור ונוסח האישור עם הסכום המדויק; קריאה בלבד | plan: basic/pro/business/premium, i: q/y, lang: he/en, account_id: uuid |  |
 | business.brief | read | תקציר תיק העסק | account_id: uuid, lang: he/en |  |
 | business.fact_set | write | עובדה בתיק העסק (למשל שם העסק): קביעה או סגירה, עם גרסה ותיעוד | accountId: uuid, kind*: business/offer/place/hours/contact/links/brand/site, key*: string, value: json, close: boolean |  |
 | business.facts_read | read | קריאת תיק העסק | account_id: uuid |  |

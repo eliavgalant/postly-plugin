@@ -85,7 +85,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | billing.upgrade_view | read | עמוד השדרוג בלחיצה למי שבשבוע הניסיון: שמונה המחירים, הכרטיס השמור ונוסח האישור עם הסכום המדויק; קריאה בלבד | plan: basic/pro/business/premium, i: q/y, lang: he/en, account_id: uuid |  |
 | business.brief | read | תקציר תיק העסק | account_id: uuid, lang: he/en |  |
 | business.fact_set | write | עובדה בתיק העסק (למשל שם העסק): קביעה או סגירה, עם גרסה ותיעוד | accountId: uuid, kind*: business/offer/place/hours/contact/links/brand/site, key*: string, value: json, close: boolean |  |
-| business.facts_read | read | קריאת תיק העסק | account_id: uuid |  |
+| business.facts_read | read | קריאת תיק העסק | account_id: uuid, fill_run: string |  |
 | business.fill_from_link | write | מילוי מהיר של תיק העסק מקישור או מקובץ PDF: קריאה אחת של האתר, האינסטגרם, דף הפייסבוק, גוגל מפות או הקובץ, והצעת ערכים לאישור בלבד (שום ערך לא נשמר) | accountId: uuid, urls: json, pdf: json |  |
 | business.name | read | שם העסק שלו, לברכה באפליקציה | account_id: uuid |  |
 | catalog.read | read | סוגי עסק, עיצובים, מראות, צבעים, גופנים, התאמה אישית, חלקים ופעולות | what*: types/designs/looks/palettes/fonts/styles/blocks/actions/brand_palettes/tracking, type: clinic/trades/food/beauty/events/realestate/legal/fitness, look: a/b/c/d/e/f/g/h/i/j/k/l/m, lang: he/en, colors: string |  |

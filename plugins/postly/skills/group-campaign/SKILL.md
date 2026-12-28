@@ -16,7 +16,7 @@ pauses or resumes a post.
    keep a list here (`list.create`, `list.add`).
 2. **Write the text** with the skill `group-post-writing`.
 3. **Show the plan:** the full text, the list and its number of groups with a few names, and the days and times.
-4. **Hand it over:** tell him to open the Postly app at https://postly.solutions/app/, paste the text, choose the list
+4. **Hand it over:** tell him to open the Postly app at https://postly.solutions/app/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=skill, paste the text, choose the list
    and the time, and turn the post on there. Say it plainly: nothing is scheduled until he does it in the app.
 5. **What happens next:** the posting computer must be on at the time (see `troubleshooting`). What is already
    scheduled is in `op:schedules`; what went out is in `posting.history`.

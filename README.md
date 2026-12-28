@@ -1,6 +1,6 @@
 # Postly plugin for Claude
 
-English first, Hebrew below. Version 0.1.25.
+English first, Hebrew below. Version 0.1.26.
 
 Postly for business owners: plan and write your Facebook group posts, follow leads and read the ads report from Claude, on your own Postly account.
 
@@ -38,7 +38,7 @@ Then sign in to Postly the first time Gemini uses it (`/mcp` lists it).
 (`/postly:campaign`, `/postly:leads`, `/postly:report`). This repo is published automatically from Postly's own code;
 changes made here are overwritten. At the root, `gemini-extension.json` and `GEMINI.md` are the Gemini CLI extension.
 
-Support: https://postly.solutions. License: MIT, Lead Alert, LLC.
+Support: [postly.solutions](https://postly.solutions/en/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=readme). License: MIT, Lead Alert, LLC.
 
 ---
 
@@ -76,4 +76,4 @@ gemini extensions install https://github.com/eliavgalant/postly-plugin
 
 הריפו הזה מתעדכן אוטומטית מהקוד של Postly, ושינוי שנעשה כאן יימחק.
 
-תמיכה: https://postly.solutions. רישיון: MIT, Lead Alert, LLC.
+תמיכה: [postly.solutions](https://postly.solutions/he/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=readme). רישיון: MIT, Lead Alert, LLC.

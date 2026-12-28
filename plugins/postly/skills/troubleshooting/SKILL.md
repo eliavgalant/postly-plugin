@@ -14,7 +14,7 @@ Group posts are published by Postly's extension on the owner's own computer, fro
 2. **What happened?** Read `posting.history` (or show_posting_history): sent, failed, skipped, and the reason per
    campaign.
 3. **Is it paused?** Read `op:schedule` for the post. A paused post, or a general pause, does not run. He resumes it
-   himself in the queue of the Postly app (https://postly.solutions/app/); nothing here resumes a post.
+   himself in the queue of the Postly app (https://postly.solutions/app/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=skill); nothing here resumes a post.
 
 ## Common causes
 
@@ -25,4 +25,4 @@ Group posts are published by Postly's extension on the owner's own computer, fro
   that is normal. A new account starts in Safe mode on purpose. Do not tell him to switch it off to fix a failure.
 - **Facebook asks to confirm it is him:** he must do it in Facebook himself, then resume the post in the app.
 
-If none of this explains it, say what you saw and suggest he writes to Postly support at https://postly.solutions.
+If none of this explains it, say what you saw and suggest he writes to Postly support (https://postly.solutions/en/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=skill).

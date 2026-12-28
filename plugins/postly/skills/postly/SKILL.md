@@ -11,7 +11,7 @@ The full list of actions and screens is in `references/ops-map.md`; read it when
 ## Rules that always apply
 
 1. **Group posts are scheduled in the app, not here.** From this chat you write the post and pick the groups; he
-   schedules and publishes it himself in the Postly app (https://postly.solutions/app/). Before any other change to
+   schedules and publishes it himself in the Postly app (https://postly.solutions/app/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=skill). Before any other change to
    his account, show what will change and wait for a clear yes.
 2. **Money only through the approval link.** Never raise a budget, switch on an ad, pay or change billing yourself.
    Show the proposal and give him the approval link from the gate; he opens it himself. Ops marked

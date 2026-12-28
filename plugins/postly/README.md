@@ -13,7 +13,7 @@ What is inside: a main skill that knows which screen or action fits each request
 group posts, leads, the ads report and troubleshooting, and three commands: `/postly:campaign`, `/postly:leads`,
 `/postly:report`.
 
-Support: https://postly.solutions. License: MIT, Lead Alert, LLC.
+Support: [postly.solutions](https://postly.solutions/en/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=readme). License: MIT, Lead Alert, LLC.
 
 ---
 
@@ -28,4 +28,4 @@ Support: https://postly.solutions. License: MIT, Lead Alert, LLC.
 מה בפנים: סקיל ראשי שיודע איזה מסך או פעולה מתאימים לכל בקשה, סקילים לקמפיין בקבוצות, כתיבת פוסטים, פניות, דוח
 ממומן ופתרון תקלות, ושלוש פקודות: `/postly:campaign`, `/postly:leads`, `/postly:report`.
 
-תמיכה: https://postly.solutions. רישיון: MIT, Lead Alert, LLC.
+תמיכה: [postly.solutions](https://postly.solutions/he/?utm_source=postly-ai&utm_medium=plugin&utm_campaign=readme). רישיון: MIT, Lead Alert, LLC.

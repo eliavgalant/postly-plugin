@@ -46,7 +46,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | ads.card_propose | write | הצעה של פוסטלי לקמפיין ממומן שלם או למודעה חדשה, שמחכה לבדיקה לפני שהלקוח רואה אותה, בלי שליחה למטא | account_id*: uuid, fields: json, why*: string, expected*: string, parent_card: uuid, key: string |  |
 | ads.card_save | write | שמירת טיוטה של קמפיין ממומן בפוסטלי, בלי שליחה למטא ובלי הוצאה | account_id: uuid, card_id: uuid, version: number, fields: json, page_id: uuid |  |
 | ads.creative_upload | write | העלאת תמונה מאושרת מהספרייה שלו למטא כמודעה, בלי הפעלה ובלי הוצאה | card_id*: uuid, asset_id*: uuid |  |
-| ads.cut | write | הורדה של התקציב היומי של קמפיין ממומן, מיד | card_id*: uuid, daily*: number |  |
+| ads.cut | write | הורדה של התקציב היומי של קמפיין ממומן או של קבוצת מודעות אחת בו (ref), מיד | card_id*: uuid, daily*: number, ref: string |  |
 | ads.draft | write | שליחת טיוטת הקמפיין למטא: הקמפיין נוצר כבוי, בלי הוצאה | card_id*: uuid |  |
 | ads.drift_adopt | write | השארת שינוי שנעשה בקמפיין בפייסבוק כמו שהוא (פוסטלי מאמצת את הערך), בלי כתיבה למטא | card_id*: uuid, field*: status/daily_budget/lifetime_budget/name |  |
 | ads.manage | write | קמפיין שנבנה מחוץ ל-Postly (במנהל המודעות של פייסבוק) נכנס לניהול ב-Postly: נוצר כרטיס שמקושר לקמפיין הקיים, בלי שום כתיבה למטא | object_ref*: string, account_id: uuid |  |

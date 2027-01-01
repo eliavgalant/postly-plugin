@@ -139,9 +139,10 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | pages.content_read | read | כל הטקסטים של הטיוטה של העמוד שלו באובייקט אחד לפי בלוק (טקסטים ורשימות בלבד), עם מספר הגרסה של הטיוטה | pageId*: uuid |  |
 | pages.content_write | write | כתיבה של הטקסטים של העמוד שלו בקריאה אחת: כל השינויים נבדקים ונשמרים כשינוי אחד בטיוטה, שביטול אחד מחזיר | pageId*: uuid, content*: json, baseDraftVersion*: number |  |
 | pages.publish | write | העמוד שלו עולה לאוויר (השער המלא) | pageId*: uuid, name: string, baseDraftVersion*: number | approval link only |
-| pages.read | read | העמודים של העסק שלו: הרשימה, ועמוד אחד עם הטיוטה, הגרסאות וההיסטוריה | limit: number, offset: number, archived: boolean, id: uuid |  |
+| pages.read | read | העמודים של העסק שלו: הרשימה, ועמוד אחד עם הטיוטה, הגרסאות וההיסטוריה; ובדף נחיתה שבנינו גם חלוקת המבקרים בין הגרסאות | limit: number, offset: number, archived: boolean, id: uuid |  |
 | pages.restore | write | הטיוטה שלו מקבלת את התוכן של גרסה שפורסמה (את הפרסום עושה pages.publish) | pageId*: uuid, version*: number, baseDraftVersion*: number |  |
-| pages.results_read | read | מה העמוד שלו עשה ב-7 או ב-30 הימים האחרונים: ביקורים וצפיות ביום, פניות ביום, אחוז המרה, ומאיפה הגיעו (לפי הכתובת שנכנסו אליה, אף פעם לא לפי האתר המפנה) | pageId*: uuid, days: 7/30 |  |
+| pages.results_read | read | מה העמוד שלו עשה ב-7 או ב-30 הימים האחרונים: ביקורים וצפיות ביום, פניות ביום, אחוז המרה, ומאיפה הגיעו (לפי הכתובת שנכנסו אליה, אף פעם לא לפי האתר המפנה); ובדף עם כמה גרסאות: המבקרים, הפניות וההמרה של כל גרסה, ומי מובילה | pageId*: uuid, days: 7/30 |  |
+| pages.split_set | write | חלוקת המבקרים של דף נחיתה בין הגרסאות שלו: אחוז לכל גרסה (ביחד 100). כך מדליקים גרסה, מכבים ומשנים אחוזים | pageId*: uuid, shares*: json |  |
 | pages.undo | write | ביטול של שינוי אחד שנרשם בטיוטה של העמוד שלו | pageId*: uuid, changeId*: number, baseDraftVersion*: number |  |
 | pages.version_publish | write | בחירת הגרסה שעולה לאוויר באתר שנבנה מאפס: גרסה שכבר הועלתה לעמוד (באוויר או לא) מוחלפת באתר החי (תור לפרסום, בלי גרסה חדשה) | pageId*: uuid, version*: number |  |
 | partners.self_join | write | הצטרפות לתוכנית ממליצים ומרוויחים עם הפרס שבחר (10% במזומן או 15% בקרדיטים, בשנה הראשונה של כל עסק שהביא); לחיצה שנייה מחזירה את אותו קוד; אחרי כיבוי מדליקה את אותו קישור שוב; שותף שבעל הפלטפורמה סגר לא נפתח מחדש; לא מזיז כסף ולא שולח דבר | reward*: cash/credits, account_id: uuid, client_key: string |  |
@@ -156,7 +157,7 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | schedules | read | הפוסטים המתוזמנים |  |  |
 | setup.goal_set | write | מצב של מטרת הקמה אחת: הוצעה, התקבלה, נדחתה (אחר כך) או לא מעניינת | account_id: uuid, goal*: string, action*: offered/accepted/later/not_interested |  |
 | setup.map | read | מפת ההקמה של העסק: מה כבר מוכן ומה הדבר הבא | account_id: uuid |  |
-| site.service_request | write | בקשה מהצוות לבנות אתר או דף נחיתה, או סבב תיקונים לעמוד (האתר כשירות) | kind*: build/revision, accountId: uuid, pageKind: site/landing, pageId: uuid, text: string |  |
+| site.service_request | write | בקשה מהצוות לבנות אתר או דף נחיתה, סבב תיקונים לעמוד, או גרסה נוספת של דף נחיתה (האתר כשירות) | kind*: build/revision/version, accountId: uuid, pageKind: site/landing, pageId: uuid, text: string, version: number |  |
 | smartlead.read | read | קריאה בלבד מ-Smartlead עבור השיווק של בעל הפלטפורמה: קמפיינים, סטטיסטיקות, רצפי מיילים, הלידים של קמפיין, היסטוריית הודעות ותשובות, ותיבות הדואר. מפתח ייעודי של השער, בלי כתיבה, ורק לבעל הפלטפורמה | what*: campaigns/campaign/statistics/analytics/sequences/leads/message_history/campaign_email_accounts/email_accounts/warmup_stats, campaign_id: number, lead_id: number, email_account_id: number, limit: number, offset: number, account_id: uuid |  |
 | social.auto_rule_delete | write | מחיקת תגובה אוטומטית לפי מילה (היומן שומר אותה, אפשר להחזיר) | id*: uuid |  |
 | social.auto_rule_order | write | סדר התגובות האוטומטיות לפי מילה (הראשונה שמתאימה עונה) | ids*: json, account_id: uuid |  |

@@ -130,10 +130,10 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | lists | read | רשימות הקבוצות |  |  |
 | meta.connection_read | read | חיבורי המטא: עמוד החיבורים במשרד האחורי (חיבורים, חיפוש עסק, אירועים), והקריאה של הלקוח לחיבורים ולנכסים שלו | account_id: uuid |  |
 | meta.disconnect | write | ניתוק החיבור של העסק למטא (למודעות) מהמסך שלו: פוסטלי מפסיק לקרוא ולכתוב בנכסי המטא שלו, בלי שום שינוי במטא עצמה | account_id: uuid |  |
-| page.archive | write | העברת עמוד לארכיון | pageId*: uuid |  |
+| page.archive | write | הורדת עמוד שלם מהאוויר (לארכיון), עם אפשרות להחזיר | pageId*: uuid |  |
 | page.create | write | פתיחת עמוד חדש במנוע העמודים, לאתר או לעסק | accountId*: uuid, kind*: site/landing, type: clinic/trades/food/beauty/events/realestate/legal/fitness, design: string, slug: string, lang: he/en, palette: json, fonts: string, film: json, fromCard: uuid |  |
 | page.preview | read | תצוגה מקדימה של הטיוטה | pageId*: uuid, width: mobile/desktop, design: string, palette: json |  |
-| page.unarchive | write | החזרת עמוד מהארכיון | pageId*: uuid |  |
+| page.unarchive | write | החזרת עמוד לאוויר מהארכיון | pageId*: uuid |  |
 | pages.action | write | פעולה אחת מרשימת הפעולות של העורך על הטיוטה של העמוד שלו | pageId*: uuid, action*: string, args: json, baseDraftVersion*: number |  |
 | pages.campaigns_read | read | לאיזה דף שולח כל קמפיין במטא, לפי הכתובת שבמודעות שלו: אם הוא רץ עכשיו, כמה הוציא ב-7 או ב-30 הימים האחרונים, כמה פניות הביא לדף וכמה עלתה כל פנייה. קריאה בלבד | accountId*: uuid, days: 7/30 |  |
 | pages.compose | write | כתיבת הטקסטים של העמוד מעובדות העסק בידי ה-AI ובדיקה שנייה שלהם: כל תשובה היא שינוי תוכן אחד שביטול אחד מחזיר, בלי עיצוב, צבעים, תמונות או בלוקים | pageId*: uuid, type: string |  |

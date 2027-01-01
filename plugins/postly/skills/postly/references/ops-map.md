@@ -46,12 +46,12 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | ads.card_propose | write | הצעה של פוסטלי לקמפיין ממומן שלם או למודעה חדשה, שמחכה לבדיקה לפני שהלקוח רואה אותה, בלי שליחה למטא | account_id*: uuid, fields: json, why*: string, expected*: string, parent_card: uuid, key: string |  |
 | ads.card_save | write | שמירת טיוטה של קמפיין ממומן בפוסטלי, בלי שליחה למטא ובלי הוצאה | account_id: uuid, card_id: uuid, version: number, fields: json, page_id: uuid |  |
 | ads.creative_upload | write | העלאת תמונה מאושרת מהספרייה שלו למטא כמודעה, בלי הפעלה ובלי הוצאה | card_id*: uuid, asset_id*: uuid |  |
-| ads.cut | write | הורדה של התקציב היומי של קמפיין ממומן או של קבוצת מודעות אחת בו (ref), מיד | card_id*: uuid, daily*: number, ref: string |  |
+| ads.cut | write | הורדה של התקציב היומי של קמפיין ממומן או של קבוצת מודעות אחת בו (ref), מיד | card_id*: uuid, daily*: number, ref: string, meta_id: string |  |
 | ads.draft | write | שליחת טיוטת הקמפיין למטא: הקמפיין נוצר כבוי, בלי הוצאה | card_id*: uuid |  |
 | ads.drift_adopt | write | השארת שינוי שנעשה בקמפיין בפייסבוק כמו שהוא (פוסטלי מאמצת את הערך), בלי כתיבה למטא | card_id*: uuid, field*: status/daily_budget/lifetime_budget/name |  |
-| ads.manage | write | קמפיין שנבנה מחוץ ל-Postly (במנהל המודעות של פייסבוק) נכנס לניהול ב-Postly: נוצר כרטיס שמקושר לקמפיין הקיים, בלי שום כתיבה למטא | object_ref*: string, account_id: uuid |  |
-| ads.pause | write | השהיה של קמפיין ממומן, של קבוצת מודעות בו או של מודעה אחת בו, מיד | card_id*: uuid, ad: number, ref: string |  |
-| ads.read | read | הקמפיינים הממומנים שלו: הטיוטות אצלנו והקמפיינים בחשבון המודעות שלו במטא, המספרים וההיסטוריה (קריאה בלבד) | account_id: uuid, card_id: uuid, since: string, until: string, level: campaign/adset/ad, campaign_ref: string |  |
+| ads.manage | write | קמפיין שנבנה מחוץ ל-Postly (במנהל המודעות של פייסבוק) נכנס לניהול ב-Postly: נוצר כרטיס שמקושר לקמפיין הקיים, בלי שום כתיבה למטא | object_ref: string, meta_id: string, account_id: uuid |  |
+| ads.pause | write | השהיה של קמפיין ממומן, של קבוצת מודעות בו או של מודעה אחת בו, מיד | card_id*: uuid, ad: number, ref: string, meta_id: string |  |
+| ads.read | read | הקמפיינים הממומנים שלו: הטיוטות אצלנו והקמפיינים בחשבון המודעות שלו במטא, המספרים וההיסטוריה (קריאה בלבד) | account_id: uuid, card_id: uuid, since: string, until: string, level: campaign/adset/ad, campaign_ref: string, campaign_id: string |  |
 | ads.spend_limit | write | תקרת ההוצאה של חשבון המודעות במטא לפי התקרה החודשית שבחר, רק בהסכמה שלו להצעה | account_id*: uuid, op*: ads.spend_limit, ad_account_id*: string, note: string, key: string | approval link only |
 | ads.title_set | write | שינוי השם שפוסטלי מציג לקמפיין ממומן, ישר מרשימת הקמפיינים, בלי שום כתיבה למטא | ref*: string, title*: string, account_id: uuid |  |
 | ads.unmanage | write | קמפיין שנכנס לניהול ב-Postly יוצא מהניהול: הכרטיס נסגר והקמפיין נשאר כמו שהוא בפייסבוק, בלי כתיבה למטא | card_id*: uuid |  |

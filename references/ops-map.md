@@ -135,13 +135,14 @@ Read ops run any time. A write op: show the user what will change first. An op m
 | page.preview | read | תצוגה מקדימה של הטיוטה | pageId*: uuid, width: mobile/desktop, design: string, palette: json |  |
 | page.unarchive | write | החזרת עמוד מהארכיון | pageId*: uuid |  |
 | pages.action | write | פעולה אחת מרשימת הפעולות של העורך על הטיוטה של העמוד שלו | pageId*: uuid, action*: string, args: json, baseDraftVersion*: number |  |
+| pages.campaigns_read | read | לאיזה דף שולח כל קמפיין במטא, לפי הכתובת שבמודעות שלו: אם הוא רץ עכשיו, כמה הוציא ב-7 או ב-30 הימים האחרונים, כמה פניות הביא לדף וכמה עלתה כל פנייה. קריאה בלבד | accountId*: uuid, days: 7/30 |  |
 | pages.compose | write | כתיבת הטקסטים של העמוד מעובדות העסק בידי ה-AI ובדיקה שנייה שלהם: כל תשובה היא שינוי תוכן אחד שביטול אחד מחזיר, בלי עיצוב, צבעים, תמונות או בלוקים | pageId*: uuid, type: string |  |
 | pages.content_read | read | כל הטקסטים של הטיוטה של העמוד שלו באובייקט אחד לפי בלוק (טקסטים ורשימות בלבד), עם מספר הגרסה של הטיוטה | pageId*: uuid |  |
 | pages.content_write | write | כתיבה של הטקסטים של העמוד שלו בקריאה אחת: כל השינויים נבדקים ונשמרים כשינוי אחד בטיוטה, שביטול אחד מחזיר | pageId*: uuid, content*: json, baseDraftVersion*: number |  |
 | pages.publish | write | העמוד שלו עולה לאוויר (השער המלא) | pageId*: uuid, name: string, baseDraftVersion*: number | approval link only |
 | pages.read | read | העמודים של העסק שלו: הרשימה, ועמוד אחד עם הטיוטה, הגרסאות וההיסטוריה; ובדף נחיתה שבנינו גם חלוקת המבקרים בין הגרסאות | limit: number, offset: number, archived: boolean, id: uuid |  |
 | pages.restore | write | הטיוטה שלו מקבלת את התוכן של גרסה שפורסמה (את הפרסום עושה pages.publish) | pageId*: uuid, version*: number, baseDraftVersion*: number |  |
-| pages.results_read | read | מה העמוד שלו עשה ב-7 או ב-30 הימים האחרונים: ביקורים וצפיות ביום, פניות ביום, אחוז המרה, ומאיפה הגיעו (לפי הכתובת שנכנסו אליה, אף פעם לא לפי האתר המפנה); ובדף עם כמה גרסאות: המבקרים, הפניות וההמרה של כל גרסה, ומי מובילה | pageId*: uuid, days: 7/30 |  |
+| pages.results_read | read | מה העמוד שלו עשה ב-7 או ב-30 הימים האחרונים: ביקורים וצפיות ביום, פניות ביום, אחוז המרה, ומאיפה הגיעו (לפי הכתובת שנכנסו אליה, אף פעם לא לפי האתר המפנה); ובדף עם כמה גרסאות: המבקרים, הפניות וההמרה של כל גרסה, ומי מובילה; ואילו קמפיינים במטא שולחים לדף, כמה הוציאו וכמה עלתה כל פנייה | pageId*: uuid, days: 7/30 |  |
 | pages.split_set | write | חלוקת המבקרים של דף נחיתה בין הגרסאות שלו: אחוז לכל גרסה (ביחד 100). כך מדליקים גרסה, מכבים ומשנים אחוזים | pageId*: uuid, shares*: json |  |
 | pages.undo | write | ביטול של שינוי אחד שנרשם בטיוטה של העמוד שלו | pageId*: uuid, changeId*: number, baseDraftVersion*: number |  |
 | pages.version_publish | write | בחירת הגרסה שעולה לאוויר באתר שנבנה מאפס: גרסה שכבר הועלתה לעמוד (באוויר או לא) מוחלפת באתר החי (תור לפרסום, בלי גרסה חדשה) | pageId*: uuid, version*: number |  |
